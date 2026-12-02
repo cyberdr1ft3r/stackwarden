@@ -4,7 +4,7 @@ Last updated: 2026-11-11
 
 ## Current Phase
 
-Product-direction reconciliation. D-016 is proposed, not accepted or implemented.
+M2 durable inventory and snapshots remains the accepted phase under D-012. Issue #25 is reviewing D-016 as a candidate roadmap.
 
 ## Current `main`
 
@@ -42,8 +42,8 @@ Implemented on `main`:
 
 1. Review proposed D-016 without treating it as accepted behavior.
 2. Independently block unsafe new Portainer installations.
-3. Develop read-only Docker discovery without ownership, adoption, or mutation.
-4. Reconcile Issue #23 into reviewable storage/security/audit, desired-state persistence, and inventory-history slices without silently changing or closing it.
+3. Hold the read-only Docker discovery draft pending review of D-016 and the Portainer safeguard.
+4. If D-016 is accepted, review a decomposition of Issue #23 into storage/security/audit, desired-state persistence, and inventory-history slices while retaining its acceptance criteria.
 
 ## Blockers / Unresolved Items
 

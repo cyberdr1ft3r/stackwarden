@@ -27,7 +27,7 @@ The project is intentionally more than a generic dashboard. Its value is safe op
 
 ## Current Phase
 
-Product-direction reconciliation. D-012 remains accepted and Issue #23 remains open; D-016 proposes an application-centred single-server direction but is not yet accepted or implemented.
+M2 durable inventory and snapshots remains the accepted roadmap. D-012 remains accepted and Issue #23 remains open. D-016 proposes an application-centred single-server direction but is not yet accepted or implemented.
 
 Current `main` already includes:
 

@@ -61,7 +61,7 @@ This sequence is planning guidance from the 28 October 2026 baseline. It is not 
 
 - Implement the common D-012 SQLite bootstrap, migrations, retention, backup/restore, corruption refusal, and administrative audit foundations.
 - Design a single-administrator session with CSRF protection and explicit secret/AppSpec rejection policy.
-- Decompose Issue #23 without closing or weakening it: (i) common storage/security/audit, (ii) application desired-state/reconciliation persistence, and (iii) inventory/snapshot history.
+- If D-016 is accepted, review this proposed decomposition of Issue #23 while retaining every acceptance criterion: (i) common storage/security/audit, (ii) application desired-state/reconciliation persistence, and (iii) inventory/snapshot history.
 
 ### E - Typed digest-based application reconciliation
 
@@ -80,7 +80,9 @@ This sequence is planning guidance from the 28 October 2026 baseline. It is not 
 - Test clean installation, upgrade, rollback, backup/restore, and failure recovery.
 - Record measured CPU, memory, disk, and idle/runtime footprint.
 
-## Prior roadmap: durable inventory and snapshots
+## Accepted roadmap pending D-016 review
+
+### M2 - Durable inventory and snapshots (current)
 
 Goal: turn transient observation into durable host state.
 
@@ -96,7 +98,7 @@ Implementation scope:
 
 Do not expand Issue #23 into multi-host enrollment, metrics time-series storage, PostgreSQL, or broader remediation.
 
-## Prior M3 - Drift engine
+### M3 - Drift engine
 
 Goal: compare current state with prior/approved state and produce meaningful changes.
 
@@ -108,7 +110,7 @@ Candidate changes:
 - Severity/relevance metadata.
 - Acknowledgement/expected-change model.
 
-## Prior M4 - Exposure model
+### M4 - Exposure model
 
 Goal: translate raw drift into security/operator relevance.
 
@@ -121,7 +123,7 @@ Candidate scope:
 
 Avoid claiming a vulnerability solely from port presence.
 
-## Prior M5 - Policy and controlled remediation
+### M5 - Policy and controlled remediation
 
 Goal: encode approved desired state and allow safe corrective operations.
 
