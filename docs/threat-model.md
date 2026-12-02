@@ -1,6 +1,6 @@
 # StackWarden Threat Model
 
-Last updated: 2026-11-11
+Last updated: 2026-12-02
 
 ## Scope
 

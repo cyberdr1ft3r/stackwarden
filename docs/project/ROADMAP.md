@@ -1,6 +1,6 @@
 # StackWarden Roadmap
 
-Last updated: 2026-11-11
+Last updated: 2026-12-02
 
 This roadmap is sequencing guidance, not permission to silently implement future scope.
 
@@ -46,7 +46,7 @@ This sequence is planning guidance from the 28 October 2026 baseline. It is not 
 
 ### B - Immediate installer safety and structural preparation
 
-- Block unsafe new Portainer installation at API/catalog and agent boundaries without changing existing deployments or volumes.
+- Issue #26 / PR #29 blocked unsafe new Portainer installation at API/catalog and agent boundaries while preserving existing deployments and volumes.
 - Handle any no-behavior-change structural cleanup in separate reviewable PRs.
 - Review DDEV installer supply-chain and privilege risk separately.
 

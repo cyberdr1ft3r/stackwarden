@@ -1,6 +1,6 @@
 # StackWarden Project Status
 
-Last updated: 2026-11-11
+Last updated: 2026-12-02
 
 ## Current Phase
 
@@ -8,7 +8,7 @@ M2 durable inventory and snapshots remains the accepted phase under D-012. Issue
 
 ## Current `main`
 
-Current head: `1692b56893ea474163604a027cfa1e29c530b245` (`Resolve D-012 durable storage architecture (#24)`).
+Roadmap documentation was reviewed against `e6b80c2447e97b6d9f0bc08502afda7fd4ef7c1f`, which includes the Go 1.26.11 baseline (PR #32) and the Portainer safeguard (PR #29).
 
 Implemented on `main`:
 
@@ -22,7 +22,7 @@ Implemented on `main`:
 - Shared tool catalog.
 - Server-side tool installation staged under `/var/lib/stackwarden/tools/<id>/`.
 - Tool status and uninstall support.
-- Portainer CE and DDEV catalog entries.
+- Portainer CE and DDEV catalog entries. Fresh Portainer installs and bundle downloads are blocked. Existing Portainer instances retain status inspection and explicitly authorized uninstall.
 - Loopback-only API default with explicit non-loopback opt-in.
 - Unix-socket API-to-agent transport with restrictive permissions.
 - Versioned read/write route separation.
@@ -34,16 +34,15 @@ Implemented on `main`:
 ## Active / Pending Work
 
 - Issue #23 remains open for implementation of D-012; its acceptance criteria remain binding unless explicitly revised.
-- Issue #25 proposes D-016 and the application-centred roadmap. Documentation in its draft PR is proposed state only.
-- Issue #26 is the first security correction: block unsafe new Portainer installations without changing existing deployments.
+- Issue #25 proposes D-016 and the application-centred roadmap. The proposal is awaiting an explicit decision.
+- Issue #26 landed in PR #29.
 - Issue #27 is a bounded read-only Docker discovery slice and must remain draft pending product-direction review.
 
 ## Current Objective
 
 1. Review proposed D-016 without treating it as accepted behavior.
-2. Independently block unsafe new Portainer installations.
-3. Hold the read-only Docker discovery draft pending review of D-016 and the Portainer safeguard.
-4. If D-016 is accepted, review a decomposition of Issue #23 into storage/security/audit, desired-state persistence, and inventory-history slices while retaining its acceptance criteria.
+2. Hold the read-only Docker discovery draft pending an explicit D-016 decision.
+3. If D-016 is accepted, review a decomposition of Issue #23 into storage/security/audit, desired-state persistence, and inventory-history slices while retaining its acceptance criteria.
 
 ## Blockers / Unresolved Items
 
@@ -53,10 +52,10 @@ Implemented on `main`:
 - The boundary between supported remediation actions and observation-only features needs to be expanded deliberately, not ad hoc.
 - Remote host enrollment/authentication and the eventual trigger for moving beyond single-instance SQLite remain deferred decisions.
 - D-016 approval and the exact product boundary remain pending review.
-- The bundled Portainer template currently publishes 9443/8000 and mounts the host Docker socket; new installation must be disabled separately without touching existing workloads.
+- DDEV remains an enabled privileged installer and needs a separate supply-chain and lifecycle review.
 - Installer Compose operations are coupled to HTTP request lifetime and buffer command output before trimming; correction requires a dedicated design beyond the scoped Portainer gate.
 - Existing ownership of ports 80/443 must be detected before any future Caddy work; automatic replacement of another reverse proxy is prohibited by the proposal.
 
 ## Next Recommended Action
 
-Complete Issue #26 as an independent security fix, then review Issue #27's read-only discovery draft. Do not begin Docker mutation or application reconciliation until D-016 is approved and the required storage/auth/audit foundation is reviewed.
+Review D-016 in Issue #25. Hold Issue #27 pending that decision. Docker mutation and application reconciliation require separate review of the storage, authentication, and audit foundations.

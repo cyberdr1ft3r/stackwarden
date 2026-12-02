@@ -75,7 +75,7 @@ On current `main`, StackWarden provides:
 - Port-change events including exposure changes.
 - Recent in-memory audit events.
 - A shared tool catalog.
-- Server-side install/status/uninstall flows for supported tools such as Portainer CE and DDEV.
+- Server-side installs for supported tools such as DDEV, with status inspection and explicitly authorized uninstall for existing Portainer deployments.
 - A minimal static dashboard.
 
 These are foundations, not the finished product.
@@ -84,7 +84,7 @@ These are foundations, not the finished product.
 
 The management-plane security baseline, mandatory CI quality gates, and D-012 durable-storage architecture are merged. Durable storage itself is not implemented.
 
-Proposed D-016 changes the intended sequence, subject to review: first reconcile product direction, then correct unsafe Portainer installation defaults, add bounded read-only Docker application discovery, establish shared secure storage/auth/audit foundations, and only then add typed digest-based application reconciliation and proxy integration. Deployment, ownership adoption, and Docker mutation are not implied by discovery.
+Proposed D-016 changes the intended sequence, subject to review: review product direction, build on the landed Portainer safeguard, add bounded read-only Docker application discovery, establish shared secure storage/auth/audit foundations, and only then add typed digest-based application reconciliation and proxy integration. Deployment, ownership adoption, and Docker mutation are not implied by discovery.
 
 The proposed deployment model starts with prebuilt immutable image digests. GitHub/GitLab source deployments would use external CI and registries; StackWarden would not build arbitrary source locally. A typed `AppSpec` would be validated at both API and agent boundaries, and arbitrary Compose would not be accepted as user input.
 

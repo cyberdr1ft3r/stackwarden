@@ -1,6 +1,6 @@
 # StackWarden - Project Memory
 
-Last updated: 2026-11-11
+Last updated: 2026-12-02
 
 This is the fastest context-rehydration entry point for humans and coding agents. It records stable product facts, architecture, current direction, and the operating protocol. Detailed design/security documentation lives under `docs/`.
 
@@ -41,7 +41,7 @@ Current `main` already includes:
 - Shared tool catalog.
 - Server-side tool install flow staged under `/var/lib/stackwarden/tools/<id>/`.
 - Tool status and uninstall operations for supported catalog entries.
-- Portainer CE and DDEV catalog entries.
+- Portainer CE and DDEV catalog entries. New Portainer installs and bundle downloads are disabled.
 - Loopback-only API binding by default, with explicit opt-in for non-loopback exposure.
 - Unix-socket API-to-agent transport with restrictive permissions.
 - `/v1/read/*` and `/v1/write/*` route separation.
@@ -131,7 +131,7 @@ See `docs/threat-model.md` for the detailed threat model.
 
 ## Current Technical Direction
 
-- Go 1.25.13 or newer for API/agent/shared packages; CI pins the minimum patched toolchain.
+- Go 1.26.11 or newer for API/agent/shared packages; CI pins the minimum patched toolchain.
 - Framework-free static HTML/JS UI unless an approved decision changes this.
 - Small self-contained deployment footprint.
 - Shared catalog metadata drives supported tool operations.
