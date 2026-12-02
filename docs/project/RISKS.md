@@ -1,6 +1,6 @@
 # StackWarden Risk Register
 
-Last updated: 2026-11-11
+Last updated: 2026-12-02
 
 ## R-001 - Privileged agent compromise
 
@@ -116,9 +116,9 @@ The `Protect main` ruleset requires all six CI checks. Workflow and ruleset chan
 ## R-013 - Unsupported Go toolchain vulnerabilities
 
 Severity: High
-Status: Active as of 2026-11-11; blocks the vulnerability gate
+Status: Mitigated in PR #32
 
-Go 1.22 is end-of-life, and StackWarden currently requires and CI pins Go 1.25.13. With the current 2026-11-11 vulnerability database, `govulncheck@v1.7.0` reports nine reachable standard-library vulnerabilities in Go 1.25.13. Reported fixes require Go 1.26.9 or 1.26.11. This scoped PR does not change the repository's explicit Go 1.25.13 baseline; a dedicated toolchain-baseline issue is required, and the vulnerability CI check is expected to remain red until that is resolved.
+PR #32 replaced the unsupported Go 1.25.13 pin with Go 1.26.11. All six checks passed on the reviewed head, including the mandatory vulnerability scan.
 
 ## R-014 - Durable inventory disclosure or tampering
 
@@ -141,11 +141,11 @@ D-012 defines age and volume ceilings, insert-time audit-cap enforcement, comple
 ## R-016 - Unsafe Portainer installation default
 
 Severity: Critical
-Status: Mitigation proposed in Issue #26 draft; not merged
+Status: Mitigated by the Issue #26 safeguard
 
-The prior bundled Portainer template published management ports 9443/8000 and mounted the host Docker socket. Issue #26's draft removes the deployable template and independently denies fresh install and bundle paths in the catalog, API, and agent before staging or command execution. Existing deployments, volumes, status inspection, and the explicitly authorized uninstall path remain untouched.
+The prior bundled Portainer template published management ports 9443/8000 and mounted the host Docker socket. The Issue #26 safeguard removes the deployable template and independently denies fresh install and bundle paths in the catalog, API, and agent before staging or command execution. Existing deployments, volumes, status inspection, and the explicitly authorized uninstall path remain untouched.
 
-## R-017 - DDEV installer supply-chain and host mutation
+## R-021 - DDEV installer supply-chain and host mutation
 
 Severity: High
 Status: Open follow-up

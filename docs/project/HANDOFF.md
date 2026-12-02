@@ -1,16 +1,17 @@
 # StackWarden Handoff
 
-Last updated: 2026-11-11
+Last updated: 2026-12-02
 
 ## Next concrete engineering task
 
-After Issue #26 review, implement [Issue #27](https://github.com/cyberdr1ft3r/stackwarden/issues/27) on an independent branch from current `main`: bounded read-only Docker application discovery through the local agent.
+Review the roadmap proposal in Issue #25. Keep [Issue #27](https://github.com/cyberdr1ft3r/stackwarden/issues/27) draft pending an explicit D-016 decision. Its scope is bounded read-only Docker discovery through the local agent.
 
-Keep the PR in draft pending product-direction review. Do not add Docker mutation, deployment, ownership adoption, arbitrary commands, raw Engine proxying, or persistence.
+The following implementation plan remains scoped to [Issue #23](https://github.com/cyberdr1ft3r/stackwarden/issues/23) and the accepted D-012 criteria.
 
 ## Read first
 
-- Issue #27 and all comments.
+- Issue #23 and all comments.
+- `docs/architecture/durable-storage.md`
 - `AGENTS.md`
 - `PROJECT_MEMORY.md`
 - `docs/project/STATUS.md`
@@ -24,19 +25,21 @@ Keep the PR in draft pending product-direction review. Do not add Docker mutatio
 
 ## Required implementation sequence
 
-1. Define minimal typed shared DTOs that preserve available/unavailable/unknown states.
-2. Keep Docker Engine access inside the local agent with exact read-only operations, timeouts, byte/count/string bounds, and no client-selected socket.
-3. Return container name/scoped ID, image reference, status/running state, published-port facts, and optional bounded Compose grouping hints.
-4. Mediate through a `/v1/read/*` Go API endpoint without changing write authorization.
-5. Add deterministic mocks for absent, denied, timeout, oversized, and malformed Docker responses plus API and Windows compile tests.
-6. Update project memory truthfully and open a draft PR without merge or deployment.
+1. Add the API storage/repository boundary and select a reviewed pure-Go SQLite driver.
+2. Add secure path/bootstrap handling and embedded checksum-verified migrations.
+3. Implement the host, revision, snapshot, listener, service, tool, drift, and audit schema.
+4. Add the single-flight API snapshot scheduler, persist complete normalized snapshots atomically, and deduplicate revisions without coupling history mutation to live read requests.
+5. Add bounded history queries, retention/pruning, backup/restore validation, corruption refusal, and safe shutdown.
+6. Integrate handlers without changing route authorization or response compatibility.
 
 ## Completion conditions
 
-- Docker unavailable is distinguishable from a successful empty inventory.
-- Results and errors are typed, bounded, and exclude environment, mounts, private labels, raw Engine JSON, credentials, and unnecessary host fingerprints.
-- Compose labels remain untrusted hints and published ports are not described as proven Internet exposure.
-- Negative tests prove there is no Docker write, Exec, arbitrary command/path, remote socket, adoption, or deployment surface.
+- Every acceptance criterion in Issue #23 and the D-012 architecture is tested.
+- No Bearer token, credential, environment content, request body, PID, raw command output, or automatic host fingerprint is persisted.
+- Migration, rollback, concurrency, retention, indexed query, restart, backup/restore, corruption, permission, and path/symlink tests pass.
+- Database tests reject cross-host drift snapshot references, reject dual audit terminal outcomes, accept both valid terminal sequences, and preserve drift events/host IDs when snapshot pruning nulls references.
+- Audit tests enforce age/count and byte-length limits, atomic request-group pruning, stale-pending completion, and durable state-changing operations while routine reads remain ephemeral.
+- Maintenance tests prove startup/hourly bounded pruning continues during agent and collection failure and exposes degraded health/fail-closed behavior on errors.
 - Linux behavior remains functional; Windows agent/API code compiles without execution.
 - All six mandatory CI checks pass.
-- Project memory describes Issue #27 behavior as proposed/draft until merged.
+- Project memory describes persistence as current behavior only after the implementation PR merges.
