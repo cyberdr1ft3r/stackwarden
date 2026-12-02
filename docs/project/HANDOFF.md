@@ -4,7 +4,7 @@ Last updated: 2026-12-02
 
 ## Next concrete engineering task
 
-Review the roadmap proposal in Issue #25. Keep [Issue #27](https://github.com/cyberdr1ft3r/stackwarden/issues/27) draft pending an explicit D-016 decision. Its scope is bounded read-only Docker discovery through the local agent.
+Review proposed D-016 in [Issue #25](https://github.com/cyberdr1ft3r/stackwarden/issues/25) and record the decision. Keep [Issue #27](https://github.com/cyberdr1ft3r/stackwarden/issues/27) draft pending an explicit D-016 decision. Its scope is bounded read-only Docker discovery through the local agent.
 
 The following implementation plan remains scoped to [Issue #23](https://github.com/cyberdr1ft3r/stackwarden/issues/23) and the accepted D-012 criteria.
 

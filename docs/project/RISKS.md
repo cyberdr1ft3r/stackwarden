@@ -145,6 +145,34 @@ Status: Mitigated by the Issue #26 safeguard
 
 The prior bundled Portainer template published management ports 9443/8000 and mounted the host Docker socket. The Issue #26 safeguard removes the deployable template and independently denies fresh install and bundle paths in the catalog, API, and agent before staging or command execution. Existing deployments, volumes, status inspection, and the explicitly authorized uninstall path remain untouched.
 
+## R-017 - Installer request coupling and output buffering
+
+Severity: High
+Status: Open; outside the Issue #26 narrow gate
+
+Compose operations currently share the HTTP request lifetime and command output is buffered before trimming. Disconnects/timeouts can leave ambiguous operation state, while unbounded intermediate output can consume memory. A later design should use bounded streaming/capture and an explicit operation lifecycle without broadening command authority.
+
+## R-018 - Untrusted Docker discovery metadata
+
+Severity: High
+Status: Proposed mitigation in Issue #27
+
+Docker names, image references, status text, port data, and Compose labels are daemon-controlled/untrusted input. Discovery must bound counts/bytes/strings, avoid secrets and raw Engine data, preserve unavailable/unknown states, and treat Compose labels only as grouping hints. Observation must not confer ownership or mutation authority.
+
+## R-019 - Reverse-proxy/port ownership conflict
+
+Severity: High
+Status: Open proposal risk
+
+Future Caddy integration could disrupt an existing reverse proxy or services on ports 80/443. Any implementation must detect ownership, stop safely on conflicts, and never automatically replace or reconfigure another proxy.
+
+## R-020 - Arbitrary application specification or secret disclosure
+
+Severity: Critical
+Status: Open proposal risk
+
+An overly expressive application format could recreate arbitrary Compose/shell authority or leak secrets through storage, logs, or API responses. Any future `AppSpec` must be typed, allowlisted, size-bounded, reject unsupported fields and inline secret material, and be enforced independently by both API and agent.
+
 ## R-021 - DDEV installer supply-chain and host mutation
 
 Severity: High
