@@ -1,6 +1,6 @@
 # StackWarden Risk Register
 
-Last updated: 2026-11-11
+Last updated: 2026-12-02
 
 ## R-001 - Privileged agent compromise
 
@@ -116,9 +116,9 @@ The `Protect main` ruleset requires all six CI checks. Workflow and ruleset chan
 ## R-013 - Unsupported Go toolchain vulnerabilities
 
 Severity: High
-Status: Active as of 2026-11-11; blocks the vulnerability gate
+Status: Mitigated in PR #32
 
-Go 1.22 is end-of-life, and StackWarden currently requires and CI pins Go 1.25.13. With the current 2026-11-11 vulnerability database, `govulncheck@v1.7.0` reports eleven reachable standard-library vulnerabilities on the Issue #27 head. Reported fixes include Go 1.26.9, 1.26.10, and 1.26.11. This scoped PR does not change the repository's explicit Go 1.25.13 baseline; a dedicated toolchain-baseline issue is required.
+PR #32 replaced the unsupported Go 1.25.13 pin with Go 1.26.11. All six checks passed on the reviewed head, including the mandatory vulnerability scan.
 
 ## R-014 - Durable inventory disclosure or tampering
 
@@ -138,6 +138,20 @@ Unbounded history can exhaust disk, while an unsafe migration, WAL copy, or auto
 
 D-012 defines age and volume ceilings, insert-time audit-cap enforcement, complete request-group pruning, startup/hourly maintenance independent of collection health, bounded maintenance transactions, transactional checksum-verified migrations, online backup, offline restore validation, clean shutdown, and fail-closed corruption handling. These controls require fault-injection and recovery tests before persistence is considered complete.
 
+## R-016 - Unsafe Portainer installation default
+
+Severity: Critical
+Status: Mitigated by the Issue #26 safeguard
+
+The prior bundled Portainer template published management ports 9443/8000 and mounted the host Docker socket. The Issue #26 safeguard removes the deployable template and independently denies fresh install and bundle paths in the catalog, API, and agent before staging or command execution. Existing deployments, volumes, status inspection, and the explicitly authorized uninstall path remain untouched.
+
+## R-017 - Installer request coupling and output buffering
+
+Severity: High
+Status: Open; outside the Issue #26 narrow gate
+
+Compose operations currently share the HTTP request lifetime and command output is buffered before trimming. Disconnects/timeouts can leave ambiguous operation state, while unbounded intermediate output can consume memory. A later design should use bounded streaming/capture and an explicit operation lifecycle without broadening command authority.
+
 ## R-018 - Untrusted Docker discovery metadata and socket authority
 
 Severity: Critical
@@ -151,3 +165,24 @@ minimal fields, revalidates at the API boundary, and treats Compose labels only
 as grouping hints. It exposes no Engine proxy, client-selected path, Exec,
 mutation, deployment, or ownership-adoption surface. Host compromise through
 the Docker daemon itself remains outside StackWarden's application boundary.
+
+## R-019 - Reverse-proxy/port ownership conflict
+
+Severity: High
+Status: Open proposal risk
+
+Future Caddy integration could disrupt an existing reverse proxy or services on ports 80/443. Any implementation must detect ownership, stop safely on conflicts, and never automatically replace or reconfigure another proxy.
+
+## R-020 - Arbitrary application specification or secret disclosure
+
+Severity: Critical
+Status: Open proposal risk
+
+An overly expressive application format could recreate arbitrary Compose/shell authority or leak secrets through storage, logs, or API responses. Any future `AppSpec` must be typed, allowlisted, size-bounded, reject unsupported fields and inline secret material, and be enforced independently by both API and agent.
+
+## R-021 - DDEV installer supply-chain and host mutation
+
+Severity: High
+Status: Open follow-up
+
+The DDEV installer adds an external APT repository, downloads a signing key or pinned package, installs host packages, and runs `mkcert -install`. These are explicit catalog actions but remain broad privileged mutations with external availability and lifecycle risk. Issue #26 preserves existing DDEV behavior; a separate issue should review artifact verification, repository lifecycle, rollback, and whether a server control plane should retain this installer.

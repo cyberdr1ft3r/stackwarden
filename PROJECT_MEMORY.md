@@ -1,6 +1,6 @@
 # StackWarden - Project Memory
 
-Last updated: 2026-09-04
+Last updated: 2026-12-02
 
 This is the fastest context-rehydration entry point for humans and coding agents. It records stable product facts, architecture, current direction, and the operating protocol. Detailed design/security documentation lives under `docs/`.
 
@@ -27,7 +27,7 @@ The project is intentionally more than a generic dashboard. Its value is safe op
 
 ## Current Phase
 
-M2 durable inventory and snapshots. D-012 selects the architecture; implementation is tracked by Issue #23.
+M2 durable inventory and snapshots remains the accepted roadmap. D-012 remains accepted and Issue #23 remains open. D-016 proposes an application-centred single-server direction but is not yet accepted or implemented.
 
 Current `main` already includes:
 
@@ -41,7 +41,7 @@ Current `main` already includes:
 - Shared tool catalog.
 - Server-side tool install flow staged under `/var/lib/stackwarden/tools/<id>/`.
 - Tool status and uninstall operations for supported catalog entries.
-- Portainer CE and DDEV catalog entries.
+- Portainer CE and DDEV catalog entries. New Portainer installs and bundle downloads are disabled.
 - Loopback-only API binding by default, with explicit opt-in for non-loopback exposure.
 - Unix-socket API-to-agent transport with restrictive permissions.
 - `/v1/read/*` and `/v1/write/*` route separation.
@@ -87,6 +87,8 @@ API-to-agent communication stays local over a Unix socket and is inaccessible as
 
 ## Product Direction
 
+The accepted foundation remains `discovery -> snapshot -> drift -> exposure -> policy`. Proposed D-016 would make Docker applications/websites the primary operator view and reorder near-term delivery around application discovery and, later, typed desired-state reconciliation. Until approved, it is planning context rather than current architecture.
+
 ### 1. Discovery
 
 Inventory what is actually present and reachable on a managed host: listeners, processes/services, system health, installed/managed tools, and other security-relevant host facts.
@@ -129,7 +131,7 @@ See `docs/threat-model.md` for the detailed threat model.
 
 ## Current Technical Direction
 
-- Go 1.25.13 or newer for API/agent/shared packages; CI pins the minimum patched toolchain.
+- Go 1.26.11 or newer for API/agent/shared packages; CI pins the minimum patched toolchain.
 - Framework-free static HTML/JS UI unless an approved decision changes this.
 - Small self-contained deployment footprint.
 - Shared catalog metadata drives supported tool operations.
