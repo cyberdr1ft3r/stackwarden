@@ -17,7 +17,7 @@ import (
 )
 
 const (
-	dockerContainersPath   = "/v1.41/containers/json?all=1"
+	dockerContainersPath   = "/v1.44/containers/json?all=1"
 	dockerRequestTimeout   = 3 * time.Second
 	maxDockerResponseBytes = 1 << 20
 )
@@ -104,7 +104,7 @@ func collectDockerDiscovery(ctx context.Context, client dockerDoer) shared.Docke
 	}
 
 	var raw []dockerContainerJSON
-	if err := json.Unmarshal(body, &raw); err != nil {
+	if err := json.Unmarshal(body, &raw); err != nil || raw == nil {
 		return unknownDockerDiscovery("invalid_response")
 	}
 

@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"encoding/json"
 	"io"
 	"net/http"
@@ -9,7 +10,8 @@ import (
 	shared "github.com/m0b3u/stackwarden/pkg"
 )
 
-const maxAgentDockerResponseBytes = 256 << 10
+// Accommodate the largest typed agent response, including JSON-escaped fields.
+const maxAgentDockerResponseBytes = 4 << 20
 
 func handleDockerDiscovery(w http.ResponseWriter, r *http.Request, audit *auditLog, agentClient *http.Client) {
 	if r.Method != http.MethodGet {
@@ -20,7 +22,14 @@ func handleDockerDiscovery(w http.ResponseWriter, r *http.Request, audit *auditL
 	ok := false
 	defer func() { audit.recordAudit("docker.apps.read", ok) }()
 
-	resp, err := callAgent(agentClient, http.MethodGet, "/docker/apps", nil, 5*time.Second)
+	ctx, cancel := context.WithTimeout(r.Context(), 5*time.Second)
+	defer cancel()
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, "http://stackwarden-agent/docker/apps", nil)
+	if err != nil {
+		_ = json.NewEncoder(w).Encode(apiDockerUnknown("agent_request_invalid"))
+		return
+	}
+	resp, err := agentClient.Do(req)
 	if err != nil {
 		_ = json.NewEncoder(w).Encode(apiDockerUnavailable("agent_unavailable"))
 		return

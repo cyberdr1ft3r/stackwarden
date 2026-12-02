@@ -13,10 +13,11 @@ const dockerSocketPath = "/var/run/docker.sock"
 
 func newDockerEngineClient() (dockerDoer, error) {
 	transport := &http.Transport{
-		DisableCompression:    true,
-		DisableKeepAlives:     true,
-		MaxConnsPerHost:       1,
-		ResponseHeaderTimeout: dockerRequestTimeout,
+		DisableCompression:     true,
+		DisableKeepAlives:      true,
+		MaxConnsPerHost:        1,
+		MaxResponseHeaderBytes: 32 << 10,
+		ResponseHeaderTimeout:  dockerRequestTimeout,
 		DialContext: func(ctx context.Context, _, _ string) (net.Conn, error) {
 			dialer := net.Dialer{Timeout: dockerRequestTimeout}
 			return dialer.DialContext(ctx, "unix", dockerSocketPath)

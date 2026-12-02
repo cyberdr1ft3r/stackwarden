@@ -3,7 +3,9 @@
 ## Read-only Docker application discovery
 
 `GET /v1/read/docker/apps` asks the local agent for one bounded Docker Engine
-container-list observation. The response is typed and reports one of
+container-list observation through Engine API v1.44 (Docker Engine 25 or
+later, with v1.44 enabled). The list includes running and stopped containers.
+The response is typed and reports one of
 `available`, `partial`, `unavailable`, or `unknown`; an unavailable
 daemon is not represented as a successful empty inventory.
 

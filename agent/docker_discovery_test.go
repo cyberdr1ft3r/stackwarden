@@ -55,7 +55,7 @@ func TestCollectDockerDiscoveryUsesOneExactReadOnlyRequest(t *testing.T) {
 		if req.Method != http.MethodGet {
 			t.Fatalf("expected GET, got %s", req.Method)
 		}
-		if req.URL.Path != "/v1.41/containers/json" || req.URL.RawQuery != "all=1" {
+		if req.URL.Path != "/v1.44/containers/json" || req.URL.RawQuery != "all=1" {
 			t.Fatalf("unexpected Engine target: %s", req.URL.String())
 		}
 		if req.Body != nil {
@@ -125,6 +125,7 @@ func TestCollectDockerDiscoveryRejectsMalformedAndOversizedResponses(t *testing.
 		reason string
 	}{
 		{name: "malformed", body: "[", reason: "invalid_response"},
+		{name: "null list", body: "null", reason: "invalid_response"},
 		{name: "oversized", body: strings.Repeat("x", maxDockerResponseBytes+1), reason: "response_too_large"},
 	}
 	for _, tc := range tests {
