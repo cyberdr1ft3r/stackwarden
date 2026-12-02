@@ -18,14 +18,14 @@ func TestPortainerInstallDeniedBeforeAnySideEffect(t *testing.T) {
 	sentinel := filepath.Join(sentinelDir, "docker-called")
 	binDir := t.TempDir()
 	dockerPath := filepath.Join(binDir, "docker")
-	if err := os.WriteFile(dockerPath, []byte("#!/bin/sh\ntouch \""+sentinel+"\"\n"), 0o755); err != nil {
+	if err := os.WriteFile(dockerPath, []byte("#!/bin/sh\n: > \""+sentinel+"\"\n"), 0o755); err != nil {
 		t.Fatal(err)
 	}
 	t.Setenv("PATH", binDir)
 
 	req := httptest.NewRequest(http.MethodPost, "/tools/portainer/install", nil)
 	rr := httptest.NewRecorder()
-	handleToolInstall(rr, req, "portainer")
+	toolActionHandler(rr, req)
 
 	if rr.Code != http.StatusConflict {
 		t.Fatalf("expected 409, got %d: %s", rr.Code, rr.Body.String())
@@ -51,7 +51,7 @@ func TestPortainerInstallPolicyDoesNotAffectStatus(t *testing.T) {
 
 	req := httptest.NewRequest(http.MethodGet, "/tools/portainer/status", nil)
 	rr := httptest.NewRecorder()
-	handleToolStatus(rr, req, "portainer")
+	toolActionHandler(rr, req)
 
 	if rr.Code != http.StatusOK {
 		t.Fatalf("expected status compatibility, got %d: %s", rr.Code, rr.Body.String())

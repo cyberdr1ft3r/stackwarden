@@ -83,8 +83,8 @@ curl -s http://127.0.0.1:8080/v1/read/version
 curl -s http://127.0.0.1:8080/v1/read/metrics
 curl -s http://127.0.0.1:8080/v1/read/ports
 curl -s http://127.0.0.1:8080/v1/read/audit
-curl -i -X POST http://127.0.0.1:8080/v1/write/tools/ddev/install
-curl -X POST -H "Authorization: Bearer $STACKWARDEN_TOKEN" -s http://127.0.0.1:8080/v1/write/tools/ddev/install
+curl -i -X POST http://127.0.0.1:8080/v1/write/tools/portainer/install
+curl -X POST -H "Authorization: Bearer $STACKWARDEN_TOKEN" -s http://127.0.0.1:8080/v1/write/tools/portainer/install
 ```
 
 ## Security verification checklist
@@ -92,7 +92,7 @@ curl -X POST -H "Authorization: Bearer $STACKWARDEN_TOKEN" -s http://127.0.0.1:8
 - `ss -ltnp | rg 9091` shows no TCP listener for the agent.
 - `curl -i -X POST http://127.0.0.1:8080/v1/write/tools/portainer/install` returns `403` while writes are disabled, and returns `409` without contacting the agent when correctly authorized.
 - With `STACKWARDEN_WRITE_ENABLED=true`, same request without token returns `401` + `{"error":"unauthorized"}`.
-- With `STACKWARDEN_WRITE_ENABLED=true` and correct Bearer token, `/v1/write/*` works.
+- With `STACKWARDEN_WRITE_ENABLED=true` and the correct Bearer token, writes still follow per-tool policy.
 
 ## Architecture
 ```
