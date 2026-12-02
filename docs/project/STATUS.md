@@ -8,7 +8,7 @@ M2 durable inventory and snapshot architecture.
 
 ## Current `main`
 
-Current head: `1692b56893ea474163604a027cfa1e29c530b245` (`Resolve D-012 durable storage architecture (#24)`).
+The Go 1.26.11 baseline landed in PR #32 at `5eaa52f9e3c1ebd05baab1d281fafccc3e9b8f52`.
 
 Implemented on `main`:
 
@@ -28,6 +28,7 @@ Implemented on `main`:
 - Versioned read/write route separation.
 - Writes disabled by default and Bearer authorization for enabled writes.
 - Validated managed tool/template paths and structured command execution.
+- Fresh Portainer server installs and bundle downloads are blocked. Existing deployments retain status inspection and explicitly authorized uninstall.
 - Six mandatory CI checks for formatting, static analysis, tests, Linux builds, Windows compilation, and vulnerability scanning.
 
 ## Active / Pending Work
@@ -39,13 +40,13 @@ Implemented on `main`:
 
 ## Current Objective
 
-1. Restore the mandatory vulnerability check with the approved Go 1.26.11 update.
+1. Review the proposed roadmap through Issue #25.
 2. Implement the accepted architecture through Issue #23.
 3. Build the drift and exposure models on durable snapshots.
 
 ## Blockers / Unresolved Items
 
-- Go 1.25.13 on `main` fails the vulnerability check. Go 1.26.11 is approved and prepared locally, pending remote CI and merge.
+- DDEV remains an enabled privileged installer and needs a separate supply-chain and lifecycle review.
 - Durable persistence is not implemented; current snapshot, port-event, and audit state is still volatile until Issue #23 is complete.
 - Authentication/authorization beyond the merged minimal write token is not yet a settled long-term design.
 - Deployment/service model (systemd units, package/install flow, upgrade strategy) needs a dedicated design/task.
@@ -54,4 +55,4 @@ Implemented on `main`:
 
 ## Next Recommended Action
 
-Review the isolated Go 1.26.11 update on GitHub and require all six checks to pass before merge. Issue #23 remains the implementation task for D-012.
+Review the roadmap proposal in Issue #25. Keep Issue #27 draft pending D-016 review. Issue #23 remains the implementation task for D-012.

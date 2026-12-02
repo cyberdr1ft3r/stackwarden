@@ -116,9 +116,9 @@ The `Protect main` ruleset requires all six CI checks. Workflow and ruleset chan
 ## R-013 - Unsupported Go toolchain vulnerabilities
 
 Severity: High
-Status: Active on current `main`; Go 1.26.11 baseline approved for the security update
+Status: Mitigated in PR #32
 
-Go 1.25 is outside upstream security support. Current `main` pins Go 1.25.13, and the mandatory vulnerability scan reports reachable standard-library findings. The approved security update pins Go 1.26.11 and retains the scan. Mitigation on `main` depends on landing the update with all six checks passing.
+PR #32 replaced the unsupported Go 1.25.13 pin with Go 1.26.11. All six checks passed on the reviewed head, including the mandatory vulnerability scan.
 
 ## R-014 - Durable inventory disclosure or tampering
 
@@ -137,3 +137,17 @@ Status: Design mitigation accepted; implementation pending Issue #23
 Unbounded history can exhaust disk, while an unsafe migration, WAL copy, or automatic recreation can destroy forensic state.
 
 D-012 defines age and volume ceilings, insert-time audit-cap enforcement, complete request-group pruning, startup/hourly maintenance independent of collection health, bounded maintenance transactions, transactional checksum-verified migrations, online backup, offline restore validation, clean shutdown, and fail-closed corruption handling. These controls require fault-injection and recovery tests before persistence is considered complete.
+
+## R-016 - Unsafe Portainer installation default
+
+Severity: Critical
+Status: Mitigated by the Issue #26 safeguard
+
+The prior bundled Portainer template published management ports 9443/8000 and mounted the host Docker socket. The Issue #26 safeguard removes the deployable template and independently denies fresh install and bundle paths in the catalog, API, and agent before staging or command execution. Existing deployments, volumes, status inspection, and the explicitly authorized uninstall path remain untouched.
+
+## R-021 - DDEV installer supply-chain and host mutation
+
+Severity: High
+Status: Open follow-up
+
+The DDEV installer adds an external APT repository, downloads a signing key or pinned package, installs host packages, and runs `mkcert -install`. These are explicit catalog actions but remain broad privileged mutations with external availability and lifecycle risk. Issue #26 preserves existing DDEV behavior; a separate issue should review artifact verification, repository lifecycle, rollback, and whether a server control plane should retain this installer.
