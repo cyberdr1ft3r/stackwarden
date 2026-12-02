@@ -1,6 +1,6 @@
 # StackWarden Project Status
 
-Last updated: 2026-09-04
+Last updated: 2026-12-02
 
 ## Current Phase
 
@@ -8,7 +8,7 @@ M2 durable inventory and snapshot architecture.
 
 ## Current `main`
 
-Current head: `abf0348b0208aa10daf7bf6b031cae80561312ba` (`Add enforceable Go CI quality gates (#22)`).
+Current head: `1692b56893ea474163604a027cfa1e29c530b245` (`Resolve D-012 durable storage architecture (#24)`).
 
 Implemented on `main`:
 
@@ -35,16 +35,17 @@ Implemented on `main`:
 - Issue #20 and PR #18 are complete and merged on `main`.
 - Issue #21 and PR #22 are complete and merged; the `Protect main` ruleset requires all six CI checks.
 - D-012 now selects API-owned SQLite and a host-scoped schema for the first single-host durable store.
-- Issue #23 tracks implementation of the accepted durable-storage architecture after the D-012 architecture PR merges.
+- Issue #23 tracks implementation of the accepted durable-storage architecture.
 
 ## Current Objective
 
-1. Review and merge the D-012 architecture without adding database code.
+1. Restore the mandatory vulnerability check with the approved Go 1.26.11 update.
 2. Implement the accepted architecture through Issue #23.
 3. Build the drift and exposure models on durable snapshots.
 
 ## Blockers / Unresolved Items
 
+- Go 1.25.13 on `main` fails the vulnerability check. Go 1.26.11 is approved and prepared locally, pending remote CI and merge.
 - Durable persistence is not implemented; current snapshot, port-event, and audit state is still volatile until Issue #23 is complete.
 - Authentication/authorization beyond the merged minimal write token is not yet a settled long-term design.
 - Deployment/service model (systemd units, package/install flow, upgrade strategy) needs a dedicated design/task.
@@ -53,4 +54,4 @@ Implemented on `main`:
 
 ## Next Recommended Action
 
-After the D-012 architecture PR is approved and merged, implement Issue #23 exactly against `docs/architecture/durable-storage.md`, beginning with the API storage interface, secure SQLite bootstrap, and schema migrations.
+Review the isolated Go 1.26.11 update on GitHub and require all six checks to pass before merge. Issue #23 remains the implementation task for D-012.

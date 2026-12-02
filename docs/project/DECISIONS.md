@@ -1,6 +1,6 @@
 # StackWarden Decisions
 
-Last updated: 2026-09-04
+Last updated: 2026-12-02
 
 Accepted decisions are append-oriented. Do not rewrite history to make a later decision look original; supersede older decisions explicitly.
 
@@ -115,3 +115,7 @@ Status: Accepted and merged by Issue #21 / PR #22
 StackWarden requires Go 1.25.13 or newer. CI pins Go 1.25.13 so formatting, analysis, tests, builds, Windows compilation, and vulnerability results are reproducible.
 
 Go 1.22 is no longer a supported build baseline because current `govulncheck` identifies reachable standard-library vulnerabilities that are fixed only in maintained Go releases.
+
+### D-015 update - Go 1.26.11
+
+Ali approved this toolchain update on 2026-12-02. Go 1.26.11 is the minimum for the workspace and its three modules and the exact CI pin for all six gates. Go 1.25 has left upstream security support, and the Go 1.25.13 pin produces reachable standard-library findings in the mandatory scan. This update retains all D-014 checks, including `govulncheck@v1.7.0`. D-016 remains a separate proposal.

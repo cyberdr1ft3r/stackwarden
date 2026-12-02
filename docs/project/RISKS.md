@@ -1,6 +1,6 @@
 # StackWarden Risk Register
 
-Last updated: 2026-09-04
+Last updated: 2026-12-02
 
 ## R-001 - Privileged agent compromise
 
@@ -116,9 +116,9 @@ The `Protect main` ruleset requires all six CI checks. Workflow and ruleset chan
 ## R-013 - Unsupported Go toolchain vulnerabilities
 
 Severity: High
-Status: Mitigated on current `main`
+Status: Active on current `main`; Go 1.26.11 baseline approved for the security update
 
-Go 1.22 is end-of-life and current vulnerability data identifies reachable standard-library vulnerabilities in the prior 1.22.2 development toolchain. StackWarden now requires and CI pins Go 1.25.13, and the vulnerability gate fails when reachable findings are present.
+Go 1.25 is outside upstream security support. Current `main` pins Go 1.25.13, and the mandatory vulnerability scan reports reachable standard-library findings. The approved security update pins Go 1.26.11 and retains the scan. Mitigation on `main` depends on landing the update with all six checks passing.
 
 ## R-014 - Durable inventory disclosure or tampering
 

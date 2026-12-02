@@ -1,12 +1,12 @@
 # StackWarden Handoff
 
-Last updated: 2026-09-04
+Last updated: 2026-12-02
 
 ## Next concrete engineering task
 
-After the D-012 architecture PR merges, implement [Issue #23](https://github.com/cyberdr1ft3r/stackwarden/issues/23): API-owned durable SQLite inventory and history storage.
+Review the approved Go 1.26.11 baseline update independently. Require green formatting, vet, tests, Linux build, Windows compile, and vulnerability checks on GitHub before landing it.
 
-Do not begin implementation from this architecture branch and do not add persistence code to the D-012 PR.
+The following implementation plan remains scoped to [Issue #23](https://github.com/cyberdr1ft3r/stackwarden/issues/23) and the accepted D-012 criteria.
 
 ## Read first
 
