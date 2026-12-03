@@ -1,10 +1,10 @@
 # StackWarden Handoff
 
-Last updated: 2026-12-02
+Last updated: 2026-12-03
 
 ## Next concrete engineering task
 
-Review proposed D-016 in [Issue #25](https://github.com/cyberdr1ft3r/stackwarden/issues/25) and record the decision. PR #30 for [Issue #27](https://github.com/cyberdr1ft3r/stackwarden/issues/27) remains draft pending that decision. Before landing it, require all six checks on the current base, and confirm Docker discovery still uses one bounded read-only request through the local agent.
+D-016 approves the application-centred direction and the bounded read-only Docker inventory in PR #30. Preserve the single read-only request through the local agent. Any later deployment or Docker mutation requires separate approval.
 
 The following implementation plan remains scoped to [Issue #23](https://github.com/cyberdr1ft3r/stackwarden/issues/23) and the accepted D-012 criteria.
 

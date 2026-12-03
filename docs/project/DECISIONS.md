@@ -1,6 +1,6 @@
 # StackWarden Decisions
 
-Last updated: 2026-12-02
+Last updated: 2026-12-03
 
 Accepted decisions are append-oriented. Do not rewrite history to make a later decision look original; supersede older decisions explicitly.
 
@@ -122,7 +122,11 @@ Ali approved this toolchain update on 2026-12-02. Go 1.26.11 is the minimum for 
 
 ## D-016 - Application-centred single-server scope
 
-Status: Proposed on 2026-10-28; pending repository review
+Status: Accepted on 2026-12-03 by Ali for product direction and the bounded read-only Docker inventory in PR #30. Originally proposed on 2026-10-28. Discussion remains in [Issue #25](https://github.com/cyberdr1ft3r/stackwarden/issues/25).
+
+Applications and websites are the primary operator view. The first implementation authorized by this decision is read-only Docker inventory through the local agent. It grants no authority to mutate or adopt containers, deploy workloads, or expose a raw Docker proxy.
+
+The original proposal below records potential later work. Each deployment, reconciliation, secret handling, authentication, and proxy capability requires separate review and approval of its prerequisites and host-safety controls.
 
 StackWarden would become a lightweight, single-server, application-centred Docker hosting and security control plane. Applications and websites would be the primary operator view, with current services, health, domains, observed exposure, drift, and audit forming the security-focused differentiation.
 
@@ -132,4 +136,4 @@ The proposal includes multi-service applications and persistent volumes, includi
 
 Proposed v1 exclusions are mail/DNS hosting, reseller/billing features, Kubernetes or multi-host orchestration, arbitrary terminals, local image builds, and adopting unmanaged workloads.
 
-If accepted, D-016 supersedes the inventory-only sequencing in the earlier roadmap, but not the accepted security and integrity requirements in D-001 through D-015. In particular, D-012 remains the binding storage-safety design until it is explicitly superseded; Issue #23 remains open and none of its criteria are discarded by this proposal.
+D-016 supersedes the earlier inventory-only sequencing within the accepted scope above. D-001 through D-015 remain binding, including the D-012 storage integrity and safety requirements. Issue #23 remains open with all of its acceptance criteria.

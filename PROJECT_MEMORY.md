@@ -27,7 +27,7 @@ The project is intentionally more than a generic dashboard. Its value is safe op
 
 ## Current Phase
 
-M2 durable inventory and snapshots remains the accepted roadmap. D-012 remains accepted and Issue #23 remains open. D-016 proposes an application-centred single-server direction but is not yet accepted or implemented.
+D-016 establishes an application-centred direction, beginning with bounded read-only Docker inventory. D-012 remains binding and Issue #23 remains open for durable storage.
 
 Current `main` already includes:
 
@@ -87,7 +87,7 @@ API-to-agent communication stays local over a Unix socket and is inaccessible as
 
 ## Product Direction
 
-The accepted foundation remains `discovery -> snapshot -> drift -> exposure -> policy`. Proposed D-016 would make Docker applications/websites the primary operator view and reorder near-term delivery around application discovery and, later, typed desired-state reconciliation. Until approved, it is planning context rather than current architecture.
+The accepted foundation remains `discovery -> snapshot -> drift -> exposure -> policy`. D-016 makes applications and websites the primary operator view and prioritizes read-only discovery. Any later desired-state reconciliation requires separate approval.
 
 ### 1. Discovery
 

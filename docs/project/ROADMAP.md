@@ -34,13 +34,13 @@ Required outcomes:
 
 Issue #20 / PR #18 completed this milestone on `main`.
 
-## Proposed application-centred sequence (pending D-016 approval)
+## Application-centred sequence under D-016
 
-This sequence is planning guidance from the 28 October 2026 baseline. It is not permission to implement later stages and does not make D-016 accepted.
+D-016 approves the direction and the read-only discovery scope. Later stages are planning guidance and require separate approvals.
 
 ### A - Product reconciliation
 
-- Review proposed D-016 and its v1 exclusions.
+- D-016 approved the direction and bounded read-only inventory.
 - Preserve D-012 integrity and safety constraints until explicitly superseded.
 - Measure the current and future footprint rather than assuming it remains lightweight.
 
@@ -61,7 +61,7 @@ This sequence is planning guidance from the 28 October 2026 baseline. It is not 
 
 - Implement the common D-012 SQLite bootstrap, migrations, retention, backup/restore, corruption refusal, and administrative audit foundations.
 - Design a single-administrator session with CSRF protection and explicit secret/AppSpec rejection policy.
-- If D-016 is accepted, review this proposed decomposition of Issue #23 while retaining every acceptance criterion: (i) common storage/security/audit, (ii) application desired-state/reconciliation persistence, and (iii) inventory/snapshot history.
+- Review this proposed decomposition of Issue #23 while retaining every acceptance criterion: (i) common storage/security/audit, (ii) application desired-state/reconciliation persistence, and (iii) inventory/snapshot history.
 
 ### E - Typed digest-based application reconciliation
 
@@ -80,7 +80,7 @@ This sequence is planning guidance from the 28 October 2026 baseline. It is not 
 - Test clean installation, upgrade, rollback, backup/restore, and failure recovery.
 - Record measured CPU, memory, disk, and idle/runtime footprint.
 
-## Accepted roadmap pending D-016 review
+## Durable inventory roadmap under D-012
 
 ### M2 - Durable inventory and snapshots (current)
 

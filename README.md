@@ -63,7 +63,7 @@ make vulncheck
 ## Features
 - Health checks (API + Agent)
 - Ports visibility (API proxies the agent)
-- Bounded read-only Docker application discovery (draft pending product-direction review)
+- Bounded read-only Docker application discovery
 - Audit log (last 50 events)
 - Tool catalog with explicit per-tool install policy (agent executes enabled installs)
 - Minimal UI (no frameworks) with manual refresh controls

@@ -155,10 +155,10 @@ Compose operations currently share the HTTP request lifetime and command output 
 ## R-018 - Untrusted Docker discovery metadata and socket authority
 
 Severity: Critical
-Status: Mitigation proposed in Issue #27 draft; not merged
+Status: Mitigation implemented in PR #30
 
 The Docker socket conveys host-level authority, while container names, image
-references, status, ports, and labels are daemon-controlled input. The draft
+references, status, ports, and labels are daemon-controlled input. The inventory implementation
 keeps the fixed local socket inside the agent, performs one exact read-only list
 operation, bounds concurrency/time/bytes/counts/strings, returns only typed
 minimal fields, revalidates at the API boundary, and treats Compose labels only

@@ -175,7 +175,7 @@ Required controls:
 
 A future user-supplied deployment format could smuggle shell commands, arbitrary Compose, privileged mounts, host networking, or secrets into the agent.
 
-Required controls if D-016 is accepted:
+Required controls before any application reconciliation can be approved:
 - Use a narrow versioned `AppSpec`, strict rejection of unknown/unsupported fields, immutable image digests, and explicit resource bounds.
 - Enforce safety independently at API and agent boundaries.
 - Keep secret values out of ordinary API/storage/log surfaces.
@@ -212,4 +212,4 @@ These controls remain regression-sensitive. Issue #21 / PR #22 added six mandato
 
 D-012 defines the next storage boundary: API-owned SQLite with minimized host inventory, durable drift/audit evidence, strict filesystem controls, and no secret persistence. Storage remains unimplemented until Issue #23 is complete.
 
-Proposed D-016 adds an application-centred Docker direction but is not accepted or implemented. Issues #26 and #27 are deliberately bounded security/discovery work: they must not create ownership, deployment, adoption, or generic Docker authority.
+D-016 approves the application-centred direction and read-only Docker discovery. Issues #26 and #27 grant no ownership, deployment, adoption, mutation, or generic Docker authority.
