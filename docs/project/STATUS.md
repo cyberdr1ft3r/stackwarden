@@ -1,10 +1,10 @@
 # StackWarden Project Status
 
-Last updated: 2026-12-02
+Last updated: 2026-12-03
 
 ## Current Phase
 
-M2 durable inventory and snapshots remains the accepted phase under D-012. Issue #25 is reviewing D-016 as a candidate roadmap.
+D-016 establishes an application-centred direction, starting with bounded read-only Docker inventory. D-012 remains binding for durable storage.
 
 ## Current `main`
 
@@ -34,15 +34,14 @@ Implemented on `main`:
 ## Active / Pending Work
 
 - Issue #23 remains open for implementation of D-012; its acceptance criteria remain binding unless explicitly revised.
-- Issue #25 proposes D-016 and the application-centred roadmap. The proposal is awaiting an explicit decision.
+- D-016 approval is recorded in the decision log. Issue #25 retains the discussion history.
 - Issue #26 landed in PR #29.
-- Issue #27 is a bounded read-only Docker discovery slice and must remain draft pending product-direction review.
+- PR #30 implements bounded read-only Docker discovery for Issue #27.
 
 ## Current Objective
 
-1. Review proposed D-016 without treating it as accepted behavior.
-2. Hold the read-only Docker discovery draft pending an explicit D-016 decision.
-3. If D-016 is accepted, review a decomposition of Issue #23 into storage/security/audit, desired-state persistence, and inventory-history slices while retaining its acceptance criteria.
+1. Preserve the approved read-only Docker boundary.
+2. Review a decomposition of Issue #23 into storage/security/audit, desired-state persistence, and inventory-history slices while retaining its acceptance criteria.
 
 ## Blockers / Unresolved Items
 
@@ -51,11 +50,11 @@ Implemented on `main`:
 - Deployment/service model (systemd units, package/install flow, upgrade strategy) needs a dedicated design/task.
 - The boundary between supported remediation actions and observation-only features needs to be expanded deliberately, not ad hoc.
 - Remote host enrollment/authentication and the eventual trigger for moving beyond single-instance SQLite remain deferred decisions.
-- D-016 approval and the exact product boundary remain pending review.
+- Any later deployment or reconciliation requires separate approval and satisfaction of the host-safety gates.
 - DDEV remains an enabled privileged installer and needs a separate supply-chain and lifecycle review.
 - Installer Compose operations are coupled to HTTP request lifetime and buffer command output before trimming; correction requires a dedicated design beyond the scoped Portainer gate.
 - Existing ownership of ports 80/443 must be detected before any future Caddy work; automatic replacement of another reverse proxy is prohibited by the proposal.
 
 ## Next Recommended Action
 
-Review D-016 in Issue #25. Hold Issue #27 pending that decision. Docker mutation and application reconciliation require separate review of the storage, authentication, and audit foundations.
+Continue planning D-012 implementation under Issue #23. Docker mutation and application reconciliation require separate approval after review of the storage, authentication, and audit foundations.

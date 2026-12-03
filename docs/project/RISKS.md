@@ -152,12 +152,19 @@ Status: Open; outside the Issue #26 narrow gate
 
 Compose operations currently share the HTTP request lifetime and command output is buffered before trimming. Disconnects/timeouts can leave ambiguous operation state, while unbounded intermediate output can consume memory. A later design should use bounded streaming/capture and an explicit operation lifecycle without broadening command authority.
 
-## R-018 - Untrusted Docker discovery metadata
+## R-018 - Untrusted Docker discovery metadata and socket authority
 
-Severity: High
-Status: Proposed mitigation in Issue #27
+Severity: Critical
+Status: Mitigation implemented in PR #30
 
-Docker names, image references, status text, port data, and Compose labels are daemon-controlled/untrusted input. Discovery must bound counts/bytes/strings, avoid secrets and raw Engine data, preserve unavailable/unknown states, and treat Compose labels only as grouping hints. Observation must not confer ownership or mutation authority.
+The Docker socket conveys host-level authority, while container names, image
+references, status, ports, and labels are daemon-controlled input. The inventory implementation
+keeps the fixed local socket inside the agent, performs one exact read-only list
+operation, bounds concurrency/time/bytes/counts/strings, returns only typed
+minimal fields, revalidates at the API boundary, and treats Compose labels only
+as grouping hints. It exposes no Engine proxy, client-selected path, Exec,
+mutation, deployment, or ownership-adoption surface. Host compromise through
+the Docker daemon itself remains outside StackWarden's application boundary.
 
 ## R-019 - Reverse-proxy/port ownership conflict
 

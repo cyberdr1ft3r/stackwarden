@@ -4,7 +4,7 @@
 
 StackWarden is a security-first control plane for understanding and safely operating servers.
 
-The 28 October 2026 planning baseline proposes focusing that mission on a lightweight, single-server, application-centred Docker hosting panel. That direction is recorded as proposed D-016 and is not merged functionality or an accepted architecture yet.
+D-016 focuses that mission on lightweight, single-server, application-centred operations. The first implementation is bounded read-only Docker inventory.
 
 It should help a sysadmin answer five progressively harder questions:
 
@@ -22,7 +22,7 @@ Primary user: a sysadmin / infrastructure operator with blue-team responsibiliti
 
 Windows observation is supported where already implemented, but Linux remains the primary managed-server target.
 
-Under proposed D-016, applications and websites become the home screen. The operator would see actual containers and services, health, domains, published-port facts, cautiously described exposure, drift, and audit without StackWarden claiming ownership of workloads it merely observes.
+Under D-016, applications and websites become the home screen. The operator would see actual containers and services, health, domains, published-port facts, cautiously described exposure, drift, and audit without StackWarden claiming ownership of workloads it merely observes.
 
 ## Product principles
 
@@ -84,7 +84,7 @@ These are foundations, not the finished product.
 
 The management-plane security baseline, mandatory CI quality gates, and D-012 durable-storage architecture are merged. Durable storage itself is not implemented.
 
-Proposed D-016 changes the intended sequence, subject to review: review product direction, build on the landed Portainer safeguard, add bounded read-only Docker application discovery, establish shared secure storage/auth/audit foundations, and only then add typed digest-based application reconciliation and proxy integration. Deployment, ownership adoption, and Docker mutation are not implied by discovery.
+D-016 builds on the Portainer safeguard and authorizes bounded read-only Docker application discovery. Any later deployment or reconciliation requires separate approval after the storage, authentication, audit, and host-safety prerequisites are met.
 
 The proposed deployment model starts with prebuilt immutable image digests. GitHub/GitLab source deployments would use external CI and registries; StackWarden would not build arbitrary source locally. A typed `AppSpec` would be validated at both API and agent boundaries, and arbitrary Compose would not be accepted as user input.
 
